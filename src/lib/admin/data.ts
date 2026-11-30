@@ -162,6 +162,23 @@ async function users(client: SupabaseClient, input: AdminQuery, scope?: string |
   return { usersAnalytics, warnings, rows, total: accounts.length, page: input.page, updatedAt: new Date().toISOString() };
 }
 
+// This receipt was verified before the purchase was credited. Only return its price fields.
+function appleOrderWithPrice({ signed_transaction: receipt, ...row }: AdminRow): AdminRow {
+  if (row.environment !== 'Production' || typeof receipt !== 'string') return row;
+  const parts = receipt.split('.');
+  if (parts.length !== 3 || !parts[1]) return row;
+  try {
+    const { transactionId, productId, environment, price, currency } = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8'));
+    if (transactionId === row.transaction_id && productId === row.product_id && environment === row.environment
+      && Number.isSafeInteger(price) && price >= 0 && typeof currency === 'string' && /^[A-Z]{3}$/.test(currency)) {
+      return { ...row, apple_price_milliunits: price, apple_currency: currency };
+    }
+  } catch {
+    // Older or unreadable receipts can still be listed without an amount.
+  }
+  return row;
+}
+
 export async function loadAdminData(client: SupabaseClient, input: AdminQuery, scope?: string | null): Promise<AdminData> {
   if (input.view === 'overview' || input.view === 'settings') return overview(client, input, scope);
   if (input.view === 'users') return users(client, input, scope);
@@ -182,7 +199,7 @@ export async function loadAdminData(client: SupabaseClient, input: AdminQuery, s
     table = channelTables[input.channel];
     if (!table) throw new Error('支付渠道无效');
     const apple = input.channel === 'apple';
-    columns = apple ? 'id,user_id,transaction_id,product_id,environment,coins,created_at' : 'id,user_id,out_trade_no,subject,package_id,amount_cents,coins,status,paid_at,credited_at,created_at';
+    columns = apple ? 'id,user_id,transaction_id,product_id,environment,coins,created_at,signed_transaction' : 'id,user_id,out_trade_no,subject,package_id,amount_cents,coins,status,paid_at,credited_at,created_at';
     searchColumn = apple ? 'transaction_id' : 'out_trade_no';
     statusColumn = apple ? 'environment' : 'status';
     allowed = apple ? ['all', 'Production', 'Sandbox', 'Xcode'] : ['all', 'paid', 'pending', 'closed', 'refunded'];
@@ -199,5 +216,7 @@ export async function loadAdminData(client: SupabaseClient, input: AdminQuery, s
   if (statusColumn && input.status !== 'all') query = query.eq(statusColumn, input.status);
   const { data, error, count } = await query.order(input.view === 'insights' ? 'insight_date' : 'created_at', { ascending: false }).order('id').range((input.page - 1) * PAGE_SIZE, input.page * PAGE_SIZE - 1);
   if (error || count === null) throw new Error('列表暂时无法读取，请重试');
-  return { rows: data as unknown as AdminRow[], total: count, page: input.page, updatedAt: new Date().toISOString() };
+  const records = data as unknown as AdminRow[];
+  const rows = input.view === 'orders' && input.channel === 'apple' ? records.map(appleOrderWithPrice) : records;
+  return { rows, total: count, page: input.page, updatedAt: new Date().toISOString() };
 }

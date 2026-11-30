@@ -1,0 +1,68 @@
+{
+  "startDate": "2026-12-03",
+  "stories": [
+    {
+      "title": "闻钟为日",
+      "origin": "china",
+      "sourceLabel": "苏轼《日喻》",
+      "originalLanguage": "文言",
+      "originalText": "生而眇者不識日，問之有目者。或告之曰：「日之狀如銅盤。」扣盤而得其聲。他日聞鐘，以為日也。或告之曰：「日之光如燭。」捫燭而得其形；他日揣籥，以為日也。日之與鐘、籥亦遠矣，而眇者不知其異，以其未嘗見而求之人也。",
+      "body": "苏轼写，有一个人生下来就看不见，不认识太阳，向看得见的人打听。有人告诉他：太阳的样子像一只铜盘。他敲了敲铜盘，记住了那声音。过了些天，听见钟响，以为那就是太阳。\n\n又有人告诉他：太阳的光像蜡烛。他摸了蜡烛，记住了那形状。过了些天，摸到一支籥，以为那就是太阳。籥是一支可以吹的管子。\n\n太阳跟钟、跟籥差得很远。这个看不见的人分不出它们，因为他从来没有见过太阳，只是向别人去问。",
+      "sources": "北宋苏轼《日喻》。原文据维基文库繁体文本，节录开篇至「以其未尝见而求之人也」，不录其后以盲人比求道、南方没人两段，也不录篇末给吴彦律的话：https://zh.wikisource.org/wiki/%E6%97%A5%E5%96%BB 。籥是管乐器。"
+    },
+    {
+      "title": "一发悬剑",
+      "origin": "world",
+      "sourceLabel": "西塞罗《图斯库卢姆辩论》",
+      "originalLanguage": "拉丁语",
+      "originalText": "nam cum quidam ex eius adsentatoribus, Damocles, commemoraret in sermone copias eius, opes, maiestatem dominatus, rerum abundantiam, magnificentiam aedium regiarum negaretque umquam beatiorem quemquam fuisse, \"visne igitur,\" inquit, \"o Damocle, quoniam te haec vita delectat, ipse eam degustare et fortunam experiri meam?\" cum se ille cupere dixisset, conlocari iussit hominem in aureo lecto strato pulcherrimo textili stragulo, magnificis operibus picto, abacosque compluris ornavit argento auroque caelato. tum ad mensam eximia forma pueros delectos iussit consistere eosque nutum illius intuentis diligenter ministrare. aderant unguenta coronae, incendebantur odores, mensae conquisitissimis epulis extruebantur. fortunatus sibi Damocles videbatur. in hoc medio apparatu fulgentem gladium e lacunari saeta equina aptum demitti iussit, ut impenderet illius beati cervicibus. itaque nec pulchros illos ministratores aspiciebat nec plenum artis argentum nec manum porrigebat in mensam; iam ipsae defluebant coronae; denique exoravit tyrannum, ut abire liceret, quod iam beatus nollet esse.",
+      "body": "西塞罗写，叙拉古的狄奥尼修斯有个奉承的人，叫达摩克利斯。他数说主人的兵力、财富、权势、东西的丰盛和宫室的华丽，说没人比他更幸福。狄奥尼修斯问：你既然喜欢这种生活，要不要自己尝一尝，体验我的运气？达摩克利斯说想。\n\n狄奥尼修斯叫人把他安置在金榻上，铺着图画织毯，架子上摆了金银雕饰。少年站在桌边，看他的眼色伺候。香膏、花冠、香点着，精选的菜也有了。达摩克利斯觉得很幸运。\n\n一把闪亮的剑从天花板放下，用一根马鬃拴着，悬在脖子上方。他不再看侍者，也不看银器，手不伸向桌子。花冠滑下来。他请求离开，因为已经不愿意再做幸福的人。",
+      "sources": "西塞罗《图斯库卢姆谈话录》（Tusculanae Disputationes）第5卷第61–62节，自 nam cum quidam 起，至 quod iam beatus nollet esse 止。不录节前「Quamquam hic quidem tyrannus ipse iudicavit」一句引题，也不录其后 satisne videtur declarasse Dionysius 的评断。拉丁语据 Perseus 所收 M. Pohlenz 校 Teubner 1918 本，去掉章节号：https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A2007.01.0044%3Abook%3D5%3Asection%3D61 。eius 指前文的叙拉古狄奥尼修斯。Pohlenz 作 eam degustare、conlocari、demitti、ipsae defluebant。"
+    },
+    {
+      "title": "破琴绝弦",
+      "origin": "china",
+      "sourceLabel": "《吕氏春秋·本味》",
+      "originalLanguage": "文言",
+      "originalText": "伯牙鼓琴，鍾子期聽之，方鼓琴而志在太山，鍾子期曰：「善哉乎鼓琴，巍巍乎若太山。」少選之間，而志在流水，鍾子期又曰：「善哉乎鼓琴，湯湯乎若流水。」鍾子期死，伯牙破琴絕弦，終身不復鼓琴，以為世無足復為鼓琴者。",
+      "body": "《吕氏春秋》写，伯牙在弹琴，钟子期听着。伯牙弹奏的当儿，心意放在大山上。钟子期说：「好啊，这琴弹得真好，巍巍的，像大山一样高峻。」\n\n才过了一小会儿，伯牙的心意又放在流水上。钟子期接着说：「好啊，这琴弹得真好，汤汤的，像流水一样浩荡。」汤汤，形容水势大而急。\n\n钟子期死后，伯牙把琴摔破，把弦割断，从此终身不再弹琴。他认定，这个世上已经没有值得再为他弹琴的人。",
+      "sources": "《吕氏春秋·孝行览·本味》，「伯牙鼓琴」至「以为世无足复为鼓琴者」。不录其后「非独琴若此也，贤者亦然」的发挥。原文据中国哲学书电子化计划正文：https://ctext.org/lv-shi-chun-qiu/ben-wei/zh 。识典古籍《四部丛刊》本同作「巍巍乎若太山」「汤汤乎若流水」「破琴绝弦」「终身不复鼓琴」：https://www.shidianguji.com/book/SBCK088/chapter/1j7136udc8fgf_101 。《韩诗外传》卷九作「擗琴绝弦」「洋洋乎若江河」「莫景之间」；《列子·汤问》记高山流水，不载子期死后破琴。本稿从《吕氏春秋》。太山，此处是大山。"
+    },
+    {
+      "title": "浴中得解",
+      "origin": "world",
+      "sourceLabel": "维特鲁威《建筑十书》",
+      "originalLanguage": "拉丁语",
+      "originalText": "Archimedis vero cum multa miranda inventa et varia fuerint, ex omnibus etiam infinita sollertia id, quod exponam, videtur esse expressum. nimirum Hiero enim Syracusis auctus regia potestate, rebus bene gestis cum auream coronam votivam diis inmortalibus in quodam fano constituisset ponendam, manupretio locavit faciendam et aurum ad sacomam adpendit redemptori. is ad tempus opus manu factum subtiliter regi adprobavit et ad sacomam pondus coronae visus est praestitisse. Posteaquam indicium est factum dempto auro tantundem argenti in id coronarium opus admixtum esse, indignatus Hiero se contemptum esse neque inveniens, qua ratione id furtum reprehenderet, rogavit Archimeden, uti in se sumeret sibi de eo cogitationem. tunc is, cum haberet eius rei curam, casu venit in balineum, ibique cum in solium descenderet, animadvertit, quantum corporis sui in eo insideret, tantum aquae extra solium effluere. idque cum eius rei rationem explicationis ostendisset, non est moratus, sed exsiluit gaudio motus de solio et nudus vadens domum universis significabat clara voce invenisse, quod quaereret; nam currens identidem graece clamabat εὕρηκα εὕρηκα.",
+      "body": "维特鲁威写，希伦在叙拉古做了国王，要把一顶许给神的金冠放进庙里。他讲定工价，把金子称给承办的人。到期，那人交上一件做得精细的活。一称，冠的分量跟金子一样。\n\n后来有人告发，金子被抽了，掺进同样重的银子。希伦觉得受了轻慢，又不知道怎样查出，就请阿基米德去想。\n\n阿基米德记着这件事，偶然进了浴室。他下到浴盆里，看见身子沉下去多少，水就溢出多少。办法由此显出来。他立刻从盆里跳起，光着身子往家跑，大声对所有人说自己找到了。他用希腊语连声喊：「我找到了。」",
+      "sources": "维特鲁威《建筑十书》（De architectura）第9卷序言第9–10节，至 clamabat εὕρηκα εὕρηκα。第11–12节写他随后用与金冠等重的金块、银块排水比较，查出冠中掺银，本稿不录。拉丁语据 Perseus 所收 F. Krohn 校 Teubner 1912 本。第10节：https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.02.0072%3Abook%3D9%3Achapter%3Dpreface%3Asection%3D10 。第9节同本，见 PHI：https://latin.packhum.org/loc/1056/1/126 。Krohn 在 universis 的 uni 上加有补字号，Perseus 正文作 universis。εὕρηκα 是希腊语「我找到了」，原文连喊。"
+    },
+    {
+      "title": "置使飞去",
+      "origin": "china",
+      "sourceLabel": "《世说新语·言语》",
+      "originalLanguage": "文言",
+      "originalText": "支公好鶴，住剡東𡵙山。有人遺其雙鶴；少時，翅長欲飛。支意惜之，乃鎩其翮。鶴軒翥不能復起，乃舒翼反頭視之，如有懊喪意。林曰：「既有凌霄之姿，何肯爲人作耳目近玩？」養令翮成，置使飛去。",
+      "body": "《世说新语》写，支公喜欢鹤，住在剡县东边的岇山。有人送给他一对鹤。过了不久，鹤的翅膀长全，想要飞走。\n\n支公舍不得它们离开，就把翅膀上的长羽剪短了。这种剪羽叫作铩。鹤仍把翅膀张开，身子向上举，可是飞不起来。它把翅膀舒开，把头转回去看，那样子像是懊丧。\n\n支公说：「既有凌霄的姿质，怎么肯给人做眼前的玩物。」凌霄，是直上云霄。他继续把鹤养着，等到翅羽长成，放它们飞去。",
+      "sources": "《世说新语·言语》第76则。原文据维基文库，去掉刘孝标注「《支公书》曰：山去会稽二百里」：https://zh.wikisource.org/wiki/%E4%B8%96%E8%AA%AA%E6%96%B0%E8%AA%9E/%E8%A8%80%E8%AA%9E 。正文山名作「𡵙」，即「岇」。通行排印本或作「住剡东岇山」「不复能飞，乃反顾翅垂头」。支公即支遁，字道林，故原文称「林曰」。本稿译文以支公称之。"
+    },
+    {
+      "title": "近乡复失",
+      "origin": "world",
+      "sourceLabel": "荷马《奥德赛》",
+      "originalLanguage": "古希腊语",
+      "originalText": "δῶκε δέ μ᾽ ἐκδείρας ἀσκὸν βοὸς ἐννεώροιο,\nἔνθα δὲ βυκτάων ἀνέμων κατέδησε κέλευθα·\nκεῖνον γὰρ ταμίην ἀνέμων ποίησε Κρονίων,\nἠμὲν παυέμεναι ἠδ᾽ ὀρνύμεν, ὅν κ᾽ ἐθέλῃσι.\nνηὶ δ᾽ ἐνὶ γλαφυρῇ κατέδει μέρμιθι φαεινῇ\nἀργυρέῃ, ἵνα μή τι παραπνεύσῃ ὀλίγον περ·\nαὐτὰρ ἐμοὶ πνοιὴν Ζεφύρου προέηκεν ἀῆναι,\nὄφρα φέροι νῆάς τε καὶ αὐτούς· οὐδ᾽ ἄρ᾽ ἔμελλεν\nἐκτελέειν· αὐτῶν γὰρ ἀπωλόμεθ᾽ ἀφραδίῃσιν.\nἐννῆμαρ μὲν ὁμῶς πλέομεν νύκτας τε καὶ ἦμαρ,\nτῇ δεκάτῃ δ᾽ ἤδη ἀνεφαίνετο πατρὶς ἄρουρα,\nκαὶ δὴ πυρπολέοντας ἐλεύσσομεν ἐγγὺς ἐόντες·\nἔνθ᾽ ἐμὲ μὲν γλυκὺς ὕπνος ἐπήλυθε κεκμηῶτα,\nαἰεὶ γὰρ πόδα νηὸς ἐνώμων, οὐδέ τῳ ἄλλῳ\nδῶχ᾽ ἑτάρων, ἵνα θᾶσσον ἱκοίμεθα πατρίδα γαῖαν·\nοἱ δ᾽ ἕταροι ἐπέεσσι πρὸς ἀλλήλους ἀγόρευον,\nκαί μ᾽ ἔφασαν χρυσόν τε καὶ ἄργυρον οἴκαδ᾽ ἄγεσθαι\nδῶρα παρ᾽ Αἰόλου μεγαλήτορος Ἱπποτάδαο.\nὧδε δέ τις εἴπεσκεν ἰδὼν ἐς πλησίον ἄλλον·\nὦ πόποι, ὡς ὅδε πᾶσι φίλος καὶ τίμιός ἐστιν\nἀνθρώποις, ὅτεών τε πόλιν καὶ γαῖαν ἵκηται.\nπολλὰ μὲν ἐκ Τροίης ἄγεται κειμήλια καλὰ\nληίδος, ἡμεῖς δ᾽ αὖτε ὁμὴν ὁδὸν ἐκτελέσαντες\nοἴκαδε νισσόμεθα κενεὰς σὺν χεῖρας ἔχοντες·\nκαὶ νῦν οἱ τάδ᾽ ἔδωκε χαριζόμενος φιλότητι\nΑἴολος. ἀλλ᾽ ἄγε θᾶσσον ἰδώμεθα ὅττι τάδ᾽ ἐστίν,\nὅσσος τις χρυσός τε καὶ ἄργυρος ἀσκῷ ἔνεστιν.\nὣς ἔφασαν, βουλὴ δὲ κακὴ νίκησεν ἑταίρων·\nἀσκὸν μὲν λῦσαν, ἄνεμοι δ᾽ ἐκ πάντες ὄρουσαν.\nτοὺς δ᾽ αἶψ᾽ ἁρπάξασα φέρεν πόντονδε θύελλα\nκλαίοντας, γαίης ἄπο πατρίδος.",
+      "body": "荷马写，埃俄罗斯用一张九年的牛皮做成袋子，把风的去路捆在里面。克罗诺斯之子派他管风。袋子用银绳绑在船上，只放出西风来送行。这件事没有做成。\n\n船日夜走了九天。第十天，故乡的田地已经现出来，近处有人守着烽火。奥德修斯握着控帆的绳子，不肯交给别人，这时累得睡着了。同伴们以为袋里是金银。有人说，他从特洛伊带回许多好东西，自己却空着手，要打开看看。\n\n他们解开袋子，风一齐冲出。风暴把他们哭着卷进海里，离开故乡的土地。",
+      "sources": "荷马《奥德赛》第10卷第19–49行，自 δῶκε δέ μ᾽ ἐκδείρας 至 γαίης ἄπο πατρίδος。不录第1–18行埃俄罗斯款待的家事，也不录第49行后半奥德修斯醒来、蒙头、船又吹回埃奥利亚岛。希腊语据 Perseus 所收 A. T. Murray 校译本的希腊正文（text 1999.01.0135，Harvard University Press，1919）。该页把诗行连写，本稿只补回词间空格与分行，不改字母与变音符号：https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0135%3Abook%3D10%3Acard%3D1 。句读用希腊间隔号。克罗诺斯之子即宙斯。πόδα νηός 是控帆的脚索。πυρπολέοντας 是守烽火的人。"
+    },
+    {
+      "title": "不能复入",
+      "origin": "china",
+      "sourceLabel": "《史记·李将军列传》",
+      "originalLanguage": "文言",
+      "originalText": "廣居右北平，匈奴聞之，號曰「漢之飛將軍」，避之數歳，不敢入右北平。廣出獵，見草中石，以為虎而射之，中石沒鏃，視之石也。因復更射之，終不能復入石矣。",
+      "body": "《史记》写，李广驻守右北平。右北平是汉朝设在北面的一郡。匈奴听说李广在这个郡里，称他为「汉之飞将军」。这个号是匈奴起的。他们接连几年避开李广，不敢进入右北平。\n\n有一回他出外打猎，草丛里有一块石头。李广以为那是老虎，就射了一箭。箭中石头，镞陷进石中。镞是箭头。他走到近前，看清了，那是一块石头。\n\n他于是再射一回。箭到了石头上，终究不能再射进这块石头里面去了。",
+      "sources": "《史记》卷一百九《李将军列传》，维基文库点校本繁体。自「广居右北平」至「终不能复入石矣」，不录下一句「广所居郡闻有虎，尝自射之」及射虎被伤：https://zh.wikisource.org/zh-hant/%E5%8F%B2%E8%A8%98/%E5%8D%B7109 。底本「岁」作「歳」。徐广注「没镞」一作「没羽」，本稿从正文「没镞」。《汉书·李广传》作「中石没矢」「他日射之，终不能入矣」：https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7054 。本稿从《史记》。"
+    }
+  ]
+}

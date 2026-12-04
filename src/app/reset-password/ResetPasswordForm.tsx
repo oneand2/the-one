@@ -37,6 +37,17 @@ export function ResetPasswordForm() {
         setPending(false);
         return;
       }
+      // 改密后踢掉所有旧端会话（包括 iOS 长期设备会话），要求用新密码重新登录。
+      const revoked = await fetch('/api/auth/password-changed', {
+        method: 'POST',
+        credentials: 'include',
+        cache: 'no-store',
+      })
+        .then((r) => r.ok)
+        .catch(() => false);
+      if (!revoked) {
+        await supabase.auth.signOut({ scope: 'global' }).catch(() => {});
+      }
       setSuccess(true);
       setTimeout(() => {
         router.push('/login?message=密码已更新，请使用新密码登录');

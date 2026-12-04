@@ -176,7 +176,7 @@ export async function verifyPasswordResetOtp(formData: FormData): Promise<AuthRe
     return { error: '密码至少 6 位' };
   }
 
-  const supabase = await createClient();
+  const supabase = await createClient({ allowCookieClear: true });
   const { data, error } = await supabase.auth.verifyOtp({ email, token, type: 'recovery' });
 
   if (error || !data.user) {
@@ -188,6 +188,9 @@ export async function verifyPasswordResetOtp(formData: FormData): Promise<AuthRe
     return { error: '设置密码失败：' + (updateError.message || '请稍后重试') };
   }
 
-  await supabase.auth.signOut();
+  const { createAdminClient } = await import('@/utils/supabase/admin');
+  const { revokeAllMobileDeviceSessions } = await import('@/lib/mobileDeviceSession');
+  await revokeAllMobileDeviceSessions(createAdminClient(), data.user.id, 'password_changed');
+  await supabase.auth.signOut({ scope: 'global' });
   return { redirectUrl: '/login?message=密码已更新，请使用新密码登录' };
 }

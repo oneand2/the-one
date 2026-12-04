@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { createClient } from '@/utils/supabase/client';
+import { checkSameOriginSession } from '@/utils/supabase/client';
 import { ADMIN_EMAIL, isLifetimeVip } from '@/utils/vip';
 import { requestAppLogin } from '@/utils/iosEmbed';
 
@@ -40,12 +40,17 @@ export default function ProfilePage() {
   } | null>(null);
 
   useEffect(() => {
-    const supabase = createClient();
-    supabase.auth.getUser().then(({ data: { user } }) => {
-      if (!user) {
+    void checkSameOriginSession().then((session) => {
+      if (session.status === 'unauthenticated') {
         if (!requestAppLogin()) router.replace('/login?next=/profile');
         return;
       }
+      if (session.status !== 'authenticated') {
+        setError('网络暂时不稳定，请稍后重试');
+        setLoading(false);
+        return;
+      }
+      const user = session.user;
       // 检查是否是管理员
       fetch('/api/admin/access', { cache: 'no-store' }).then(r => r.json()).then(result => { if (result.access) setIsAdmin(true); }).catch(() => {});
       if (user.email === ADMIN_EMAIL) {

@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { createClient } from '@/utils/supabase/client';
+import { checkSameOriginSession } from '@/utils/supabase/client';
 import { InsufficientCoinsModal } from './InsufficientCoinsModal';
 import { JueXingCangTipModal } from './JueXingCangTipModal';
 import { CopperCoinIcon } from './CopperCoinIcon';
@@ -602,11 +602,15 @@ export const JueXingCangView: React.FC<JueXingCangViewProps> = ({ hideHeader = f
     window.history.replaceState(null, '', url.toString());
 
     void (async () => {
-      const supabase = createClient();
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) {
+      const session = await checkSameOriginSession();
+      if (session.status === 'unauthenticated') {
         rememberPendingLiuYaoQuestion(liuyaoQ);
         goToLogin();
+        return;
+      }
+      if (session.status !== 'authenticated') {
+        rememberPendingLiuYaoQuestion(liuyaoQ);
+        setInput((prev) => (prev.trim() ? prev : liuyaoQ));
         return;
       }
       setLiuyaoMode(true);
@@ -657,9 +661,8 @@ export const JueXingCangView: React.FC<JueXingCangViewProps> = ({ hideHeader = f
     try {
       const pending = localStorage.getItem(liuyaoPendingQuestionKey)?.trim();
       if (!pending) return;
-      const supabase = createClient();
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) {
+      const session = await checkSameOriginSession();
+      if (session.status !== 'authenticated') {
         setInput((prev) => (prev.trim() ? prev : pending));
         return;
       }
@@ -711,11 +714,22 @@ export const JueXingCangView: React.FC<JueXingCangViewProps> = ({ hideHeader = f
 
     // 六爻模式：拦截用户输入，进入起卦流程（摇卦前必须已登录）
     if (liuyaoMode && !liuyaoQuestion && !overrideContent) {
-      const supabase = createClient();
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) {
+      const session = await checkSameOriginSession();
+      if (session.status === 'unauthenticated') {
         rememberPendingLiuYaoQuestion(content);
         goToLogin();
+        return;
+      }
+      if (session.status !== 'authenticated') {
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: nextId(),
+            role: 'assistant',
+            content: '网络暂时不稳定，请稍后重试。问题已保留，无需重新登录。',
+            timestamp: new Date(),
+          },
+        ]);
         return;
       }
       setLiuyaoQuestion(content);
@@ -967,10 +981,21 @@ export const JueXingCangView: React.FC<JueXingCangViewProps> = ({ hideHeader = f
 
   // 六爻解卦完成后的回调：导入卦象数据并自动发送解卦请求
   const handleLiuyaoInterpret = async (liuyaoImportData: ImportData, _question: string) => {
-    const supabase = createClient();
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) {
+    const session = await checkSameOriginSession();
+    if (session.status === 'unauthenticated') {
       goToLogin();
+      return;
+    }
+    if (session.status !== 'authenticated') {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: nextId(),
+          role: 'assistant',
+          content: '网络暂时不稳定，请稍后重试解卦。',
+          timestamp: new Date(),
+        },
+      ]);
       return;
     }
     setLiuyaoQuestion(null);

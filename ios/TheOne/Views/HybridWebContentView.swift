@@ -41,8 +41,7 @@ struct HybridWebContentView: UIViewRepresentable {
     let onLoginRequested: @MainActor () -> Void
     let onStoreRequested: @MainActor () -> Void
     let onCoinsRefreshRequested: @MainActor () -> Void
-    let onSessionRefreshRequested: @MainActor () -> Void
-    let onSessionInvalidated: @MainActor () -> Void
+    let onSessionRecoveryRequested: @MainActor () async -> Bool
 
     func makeCoordinator() -> Coordinator {
         Coordinator(
@@ -51,8 +50,7 @@ struct HybridWebContentView: UIViewRepresentable {
             onLoginRequested: onLoginRequested,
             onStoreRequested: onStoreRequested,
             onCoinsRefreshRequested: onCoinsRefreshRequested,
-            onSessionRefreshRequested: onSessionRefreshRequested,
-            onSessionInvalidated: onSessionInvalidated
+            onSessionRecoveryRequested: onSessionRecoveryRequested
         )
     }
 
@@ -265,8 +263,7 @@ struct HybridWebContentView: UIViewRepresentable {
         private let onLoginRequested: @MainActor () -> Void
         private let onStoreRequested: @MainActor () -> Void
         private let onCoinsRefreshRequested: @MainActor () -> Void
-        private let onSessionRefreshRequested: @MainActor () -> Void
-        private let onSessionInvalidated: @MainActor () -> Void
+        private let onSessionRecoveryRequested: @MainActor () async -> Bool
         private var currentScreen: AppScreen?
         private var lastTabTick = 0
         private var lastPendingChatID: UUID?
@@ -290,16 +287,14 @@ struct HybridWebContentView: UIViewRepresentable {
             onLoginRequested: @escaping @MainActor () -> Void,
             onStoreRequested: @escaping @MainActor () -> Void,
             onCoinsRefreshRequested: @escaping @MainActor () -> Void,
-            onSessionRefreshRequested: @escaping @MainActor () -> Void,
-            onSessionInvalidated: @escaping @MainActor () -> Void
+            onSessionRecoveryRequested: @escaping @MainActor () async -> Bool
         ) {
             self.loadState = loadState
             self.onTabChanged = onTabChanged
             self.onLoginRequested = onLoginRequested
             self.onStoreRequested = onStoreRequested
             self.onCoinsRefreshRequested = onCoinsRefreshRequested
-            self.onSessionRefreshRequested = onSessionRefreshRequested
-            self.onSessionInvalidated = onSessionInvalidated
+            self.onSessionRecoveryRequested = onSessionRecoveryRequested
             super.init()
         }
 
@@ -346,10 +341,16 @@ struct HybridWebContentView: UIViewRepresentable {
                     self.reloadHome(force: true)
                 }
             }
-            reconcileAuthenticationCookies { [weak self] in
+            Task { @MainActor [weak self] in
                 guard let self else { return }
-                self.onSessionRefreshRequested()
+                await self.backupFresherWebCookiesToNative()
+                await self.synchronizeNativeCookiesToWeb()
                 self.loadInitialPage(screen: screen)
+                let recovered = await self.onSessionRecoveryRequested()
+                if recovered {
+                    await self.synchronizeNativeCookiesToWeb()
+                    self.notifyWebAuthChanged()
+                }
             }
         }
 
@@ -401,18 +402,25 @@ struct HybridWebContentView: UIViewRepresentable {
             let becameActive = phase == .active && lastScenePhase != .active
             lastScenePhase = phase
             guard becameActive else {
-                // 用户清除后台前通常会经过 inactive/background，再做一次持久化兜底。
+                // 切后台时仅备份比原生更新的非空 Cookie，绝不因为 WebView 为空而清空原生登录态。
                 if phase == .inactive || phase == .background {
-                    synchronizeWebCookiesToNative()
+                    Task { @MainActor [weak self] in
+                        await self?.backupFresherWebCookiesToNative()
+                    }
                 }
                 return
             }
-            reconcileAuthenticationCookies { [weak self] in
+            Task { @MainActor [weak self] in
                 guard let self else { return }
                 if let webView = self.webView {
                     HybridWebContentView.normalizeWebViewZoom(webView)
                 }
-                self.onSessionRefreshRequested()
+                await self.backupFresherWebCookiesToNative()
+                let recovered = await self.onSessionRecoveryRequested()
+                if recovered {
+                    await self.synchronizeNativeCookiesToWeb()
+                    self.notifyWebAuthChanged()
+                }
                 self.resumeIfNeeded()
             }
         }
@@ -612,16 +620,21 @@ struct HybridWebContentView: UIViewRepresentable {
             let now = Date()
             guard now.timeIntervalSince(lastLoginRequestAt) > 1 else { return }
             lastLoginRequestAt = now
-            // 网页端认为未登录时，先尝试从较新的原生 Cookie 自愈。
-            // 若两边都没有凭证，才真正展示登录页。
-            reconcileAuthenticationCookies { [weak self] in
+            // 网页端认为未登录时，先用原生 Keychain 长期设备令牌静默自愈；
+            // 仅当确实未登录或已被吊销（例如改密/主动退出）时才弹出登录页。
+            Task { @MainActor [weak self] in
                 guard let self else { return }
-                if APIClient.authenticationCookies().isEmpty {
-                    self.onLoginRequested()
-                } else {
-                    self.onSessionRefreshRequested()
+                let recovered = await self.onSessionRecoveryRequested()
+                if recovered {
+                    await self.synchronizeNativeCookiesToWeb()
                     self.notifyWebAuthChanged()
-                    self.reloadHome(force: true)
+                    if let path = self.currentStandalonePath, path != "/login" {
+                        self.loadWebPage(path: path)
+                    } else if self.webView?.url?.path == "/login" || !self.pageReady {
+                        self.reloadHome(force: true)
+                    }
+                } else {
+                    self.onLoginRequested()
                 }
             }
         }
@@ -631,6 +644,14 @@ struct HybridWebContentView: UIViewRepresentable {
             guard now.timeIntervalSince(lastStoreRequestAt) > 1 else { return }
             lastStoreRequestAt = now
             onStoreRequested()
+        }
+
+        private func synchronizeNativeCookiesToWeb() async {
+            await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+                synchronizeNativeCookiesToWeb {
+                    continuation.resume()
+                }
+            }
         }
 
         private func synchronizeNativeCookiesToWeb(completion: @escaping @MainActor () -> Void) {
@@ -664,26 +685,41 @@ struct HybridWebContentView: UIViewRepresentable {
             }
         }
 
-        /// 两个 Cookie 容器可能各自刷新 Supabase 令牌。恢复前台时以过期时间
-        /// 更晚的一组为准，避免旧 refresh token 覆盖已经轮换的新 token。
-        private func reconcileAuthenticationCookies(completion: @escaping @MainActor () -> Void) {
+        /// 当网页内的同源 API 响应刷新出更新的 Supabase 会话时，将其单向备份到原生与 Keychain。
+        /// 判断新旧以 Cookie 内真实 JWT 的 `expires_at` 为准，绝不依赖 WebKit 的 `expiresDate`，
+        /// 且永不因为 WebView Cookie 为空而清空原生 Cookie 或注销登录态。
+        private func backupFresherWebCookiesToNative() async {
+            await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+                backupFresherWebCookiesToNative {
+                    continuation.resume()
+                }
+            }
+        }
+
+        private func backupFresherWebCookiesToNative(completion: (@MainActor () -> Void)? = nil) {
             guard let webView else {
-                completion()
+                completion?()
                 return
             }
-            let nativeCookies = APIClient.authenticationCookies()
             webView.configuration.websiteDataStore.httpCookieStore.getAllCookies { webCookies in
                 let webAuthCookies = webCookies.filter(APIClient.isAuthenticationCookie)
-                if Self.cookiesAreEquivalent(nativeCookies, webAuthCookies) {
-                    completion()
+                guard !webAuthCookies.isEmpty else {
+                    completion?()
                     return
                 }
-                if webAuthCookies.isEmpty || (!nativeCookies.isEmpty && Self.cookieFreshness(nativeCookies) > Self.cookieFreshness(webAuthCookies)) {
-                    self.synchronizeNativeCookiesToWeb(completion: completion)
-                } else {
-                    self.replaceNativeAuthenticationCookies(with: webAuthCookies)
-                    completion()
+                let nativeCookies = APIClient.authenticationCookies()
+                guard !Self.cookiesAreEquivalent(nativeCookies, webAuthCookies) else {
+                    completion?()
+                    return
                 }
+                let webExpiry = APIClient.sessionExpirationTimestamp(from: webAuthCookies)
+                let nativeExpiry = APIClient.sessionExpirationTimestamp(from: nativeCookies)
+                if nativeCookies.isEmpty || (webExpiry > 0 && webExpiry > nativeExpiry) {
+                    nativeCookies.forEach { HTTPCookieStorage.shared.deleteCookie($0) }
+                    webAuthCookies.forEach { HTTPCookieStorage.shared.setCookie($0) }
+                    APIClient.persistCurrentAuthenticationCookies()
+                }
+                completion?()
             }
         }
 
@@ -694,26 +730,12 @@ struct HybridWebContentView: UIViewRepresentable {
             )
         }
 
-        private func synchronizeWebCookiesToNative(completion: (@MainActor () -> Void)? = nil) {
-            guard let webView else {
-                completion?()
-                return
-            }
-            webView.configuration.websiteDataStore.httpCookieStore.getAllCookies { cookies in
-                self.replaceNativeAuthenticationCookies(
-                    with: cookies.filter(APIClient.isAuthenticationCookie)
-                )
-                completion?()
-            }
-        }
-
         func cookiesDidChange(in cookieStore: WKHTTPCookieStore) {
             guard !suppressesWebCookieObserver else { return }
-            // Supabase 会连续写入分片 Cookie。稍作防抖后整组替换，避免原生端
-            // 短暂读到一半新、一半旧的令牌。
+            // 网页内同源 API 响应可能刷新了分片 Cookie；防抖后只把严格更新的非空会话备份到原生。
             webCookieSyncWorkItem?.cancel()
             let work = DispatchWorkItem { [weak self] in
-                self?.synchronizeWebCookiesToNative()
+                self?.backupFresherWebCookiesToNative()
             }
             webCookieSyncWorkItem = work
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.15, execute: work)
@@ -726,18 +748,13 @@ struct HybridWebContentView: UIViewRepresentable {
         }
 
         @objc private func nativeAuthenticationRejected() {
-            reconcileAuthenticationCookies { [weak self] in
-                self?.onSessionRefreshRequested()
-            }
-        }
-
-        private func replaceNativeAuthenticationCookies(with cookies: [HTTPCookie]) {
-            let currentCookies = APIClient.authenticationCookies()
-            guard !Self.cookiesAreEquivalent(currentCookies, cookies) else { return }
-            currentCookies.forEach { HTTPCookieStorage.shared.deleteCookie($0) }
-            cookies.forEach { HTTPCookieStorage.shared.setCookie($0) }
-            if !currentCookies.isEmpty, cookies.isEmpty {
-                onSessionInvalidated()
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                let recovered = await self.onSessionRecoveryRequested()
+                if recovered {
+                    await self.synchronizeNativeCookiesToWeb()
+                    self.notifyWebAuthChanged()
+                }
             }
         }
 
@@ -747,10 +764,6 @@ struct HybridWebContentView: UIViewRepresentable {
 
         private static func cookieSignature(_ cookies: [HTTPCookie]) -> [String] {
             cookies.map { "\($0.name)|\($0.domain)|\($0.path)|\($0.value)" }.sorted()
-        }
-
-        private static func cookieFreshness(_ cookies: [HTTPCookie]) -> TimeInterval {
-            cookies.compactMap(\.expiresDate).map(\.timeIntervalSince1970).max() ?? 0
         }
 
         func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
@@ -766,7 +779,7 @@ struct HybridWebContentView: UIViewRepresentable {
             pageReady = true
             loadState.markReady()
             HybridWebContentView.normalizeWebViewZoom(webView)
-            synchronizeWebCookiesToNative()
+            backupFresherWebCookiesToNative()
         }
 
         func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
@@ -832,7 +845,7 @@ struct HybridWebContentView: UIViewRepresentable {
             } else if type == "coinsRefresh",
                       message.frameInfo.isMainFrame,
                       isFirstParty(message.frameInfo.request.url) {
-                synchronizeWebCookiesToNative { [weak self] in
+                backupFresherWebCookiesToNative { [weak self] in
                     self?.onCoinsRefreshRequested()
                 }
             } else if type == "modalBackdropChanged",

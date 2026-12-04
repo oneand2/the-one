@@ -11,6 +11,9 @@ struct AuthResponse: Decodable {
     let needsVerification: Bool?
     let email: String?
     let user: NativeUser?
+    let deviceToken: String?
+    let deviceRevoked: Bool?
+    let resumed: Bool?
 }
 
 struct Profile: Decodable {

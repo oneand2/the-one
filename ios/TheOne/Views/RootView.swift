@@ -196,11 +196,8 @@ private struct MainTabView: View {
                         onCoinsRefreshRequested: {
                             Task { await profile.load() }
                         },
-                        onSessionRefreshRequested: {
-                            Task { await auth.restoreSession() }
-                        },
-                        onSessionInvalidated: {
-                            auth.invalidateSession()
+                        onSessionRecoveryRequested: {
+                            await auth.restoreSession()
                         }
                     )
                     if !webLoad.isReady {

@@ -1,6 +1,7 @@
 import { referralCookie, resolveReferralVisit, type ReferralVisit } from '@/lib/ambassadors/referral';
 import { canonicalSiteRequest, referralCode, REFERRAL_COOKIE } from '@/lib/ambassadors/shared';
 import { createAdminClient } from '@/utils/supabase/admin';
+import { coalescedSupabaseFetch, isCookieRemoval } from '@/utils/supabase/refreshCoalescer';
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
@@ -36,6 +37,12 @@ export async function middleware(request: NextRequest) {
     return withReferral(NextResponse.next({ request }));
   }
 
+  // API 路由自身已处理鉴权并写回 Cookie，跳过中间件重复 getUser，
+  // 避免并发请求在中间件与 Route Handler 之间重复触发一次性刷新令牌轮换。
+  if (request.nextUrl.pathname.startsWith('/api/')) {
+    return withReferral(NextResponse.next({ request }));
+  }
+
   let supabaseResponse = NextResponse.next({
     request,
   });
@@ -50,18 +57,23 @@ export async function middleware(request: NextRequest) {
     supabaseUrl,
     supabaseAnonKey,
     {
+      global: {
+        fetch: coalescedSupabaseFetch,
+      },
       cookies: {
         getAll() {
           return request.cookies.getAll();
         },
         setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value, options }) =>
+          const retained = cookiesToSet.filter(({ value, options }) => !isCookieRemoval(value, options));
+          if (retained.length === 0) return;
+          retained.forEach(({ name, value }) =>
             request.cookies.set(name, value)
           );
           supabaseResponse = NextResponse.next({
             request,
           });
-          cookiesToSet.forEach(({ name, value, options }) =>
+          retained.forEach(({ name, value, options }) =>
             supabaseResponse.cookies.set(name, value, options)
           );
         },

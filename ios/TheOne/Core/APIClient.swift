@@ -11,13 +11,19 @@ struct APIError: LocalizedError {
     let statusCode: Int
     let message: String
     var needCoins: Int?
+    var deviceRevoked: Bool = false
     var errorDescription: String? { message }
 }
 
 private struct ErrorEnvelope: Decodable {
     let error: String?
     let needCoins: Int?
-    enum CodingKeys: String, CodingKey { case error; case needCoins = "need_coins" }
+    let deviceRevoked: Bool?
+    enum CodingKeys: String, CodingKey {
+        case error
+        case needCoins = "need_coins"
+        case deviceRevoked
+    }
 }
 
 final class APIClient: @unchecked Sendable {
@@ -39,6 +45,7 @@ final class APIClient: @unchecked Sendable {
 
     private let session: URLSession
     private let decoder: JSONDecoder
+    @MainActor var onUnauthorizedRecovery: (@MainActor () async -> Bool)?
 
     private init() {
         let configuration = URLSessionConfiguration.default
@@ -53,6 +60,7 @@ final class APIClient: @unchecked Sendable {
         session = URLSession(configuration: configuration)
         decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
+        Self.restorePersistedCookiesIfNeeded()
     }
 
     @MainActor
@@ -60,11 +68,29 @@ final class APIClient: @unchecked Sendable {
         _ path: String,
         method: HTTPMethod = .GET,
         json: Any? = nil,
-        query: [URLQueryItem] = []
+        query: [URLQueryItem] = [],
+        allowsAuthRecovery: Bool = true
     ) async throws -> T {
         let request = try makeRequest(path, method: method, json: json, query: query)
         let (data, response) = try await perform(request)
-        try validate(response, data: data, request: request)
+        do {
+            try validate(response, data: data, request: request, notifyUnauthorized: !allowsAuthRecovery)
+        } catch let error as APIError
+            where error.statusCode == 401
+                && allowsAuthRecovery
+                && path != "/api/mobile/auth"
+                && onUnauthorizedRecovery != nil {
+            if await onUnauthorizedRecovery?() == true {
+                return try await self.request(
+                    path,
+                    method: method,
+                    json: json,
+                    query: query,
+                    allowsAuthRecovery: false
+                )
+            }
+            throw error
+        }
         do {
             return try decoder.decode(T.self, from: data)
         } catch {
@@ -77,11 +103,30 @@ final class APIClient: @unchecked Sendable {
         _ path: String,
         method: HTTPMethod = .GET,
         json: Any? = nil,
-        query: [URLQueryItem] = []
+        query: [URLQueryItem] = [],
+        allowsAuthRecovery: Bool = true
     ) async throws {
         let request = try makeRequest(path, method: method, json: json, query: query)
         let (data, response) = try await perform(request)
-        try validate(response, data: data, request: request)
+        do {
+            try validate(response, data: data, request: request, notifyUnauthorized: !allowsAuthRecovery)
+        } catch let error as APIError
+            where error.statusCode == 401
+                && allowsAuthRecovery
+                && path != "/api/mobile/auth"
+                && onUnauthorizedRecovery != nil {
+            if await onUnauthorizedRecovery?() == true {
+                try await self.request(
+                    path,
+                    method: method,
+                    json: json,
+                    query: query,
+                    allowsAuthRecovery: false
+                )
+                return
+            }
+            throw error
+        }
     }
 
     private func perform(_ request: URLRequest) async throws -> (Data, URLResponse) {
@@ -119,6 +164,7 @@ final class APIClient: @unchecked Sendable {
     func streamText(
         _ path: String,
         json: Any,
+        allowsAuthRecovery: Bool = true,
         onText: @escaping @MainActor (String) -> Void
     ) async throws {
         let request = try makeRequest(path, method: .POST, json: json)
@@ -137,7 +183,13 @@ final class APIClient: @unchecked Sendable {
         guard (200..<300).contains(http.statusCode) else {
             var data = Data()
             for try await byte in bytes { data.append(byte) }
-            try validate(http, data: data, request: request)
+            if http.statusCode == 401, allowsAuthRecovery, onUnauthorizedRecovery != nil {
+                if await onUnauthorizedRecovery?() == true {
+                    try await streamText(path, json: json, allowsAuthRecovery: false, onText: onText)
+                    return
+                }
+            }
+            try validate(http, data: data, request: request, notifyUnauthorized: !allowsAuthRecovery)
             return
         }
         // 网页端 /api/chat 是纯文本字节流（非 SSE、非按行）。
@@ -195,23 +247,41 @@ final class APIClient: @unchecked Sendable {
         var request = URLRequest(url: url)
         request.httpMethod = method.rawValue
         request.setValue("application/json; charset=utf-8", forHTTPHeaderField: "Content-Type")
+        if path == "/api/mobile/auth" {
+            request.setValue(KeychainStore.deviceID, forHTTPHeaderField: "X-TheOne-Device-Id")
+            if let deviceToken = KeychainStore.deviceToken, !deviceToken.isEmpty {
+                request.setValue(deviceToken, forHTTPHeaderField: "X-TheOne-Device-Token")
+            }
+        }
         if let json { request.httpBody = try JSONSerialization.data(withJSONObject: json) }
         return request
     }
 
-    private func validate(_ response: URLResponse, data: Data, request: URLRequest? = nil) throws {
+    private func validate(
+        _ response: URLResponse,
+        data: Data,
+        request: URLRequest? = nil,
+        notifyUnauthorized: Bool = true
+    ) throws {
         guard let http = response as? HTTPURLResponse else {
             throw APIError(statusCode: 0, message: "服务器响应无效")
         }
         guard (200..<300).contains(http.statusCode) else {
-            if http.statusCode == 401, request?.url?.path != "/api/mobile/auth" {
+            if notifyUnauthorized, http.statusCode == 401, request?.url?.path != "/api/mobile/auth" {
                 DispatchQueue.main.async {
                     NotificationCenter.default.post(name: .theOneNativeAuthenticationRejected, object: nil)
                 }
             }
-            if let envelope = try? decoder.decode(ErrorEnvelope.self, from: data),
-               let message = envelope.error, !message.isEmpty {
-                throw APIError(statusCode: http.statusCode, message: message, needCoins: envelope.needCoins)
+            if let envelope = try? decoder.decode(ErrorEnvelope.self, from: data) {
+                let message = (envelope.error?.isEmpty == false)
+                    ? envelope.error!
+                    : Self.fallbackMessage(for: http.statusCode)
+                throw APIError(
+                    statusCode: http.statusCode,
+                    message: message,
+                    needCoins: envelope.needCoins,
+                    deviceRevoked: envelope.deviceRevoked ?? false
+                )
             }
             throw APIError(statusCode: http.statusCode, message: Self.fallbackMessage(for: http.statusCode))
         }
@@ -252,10 +322,91 @@ final class APIClient: @unchecked Sendable {
     static func clearAuthenticationCookies() {
         let cookies = authenticationCookies()
         cookies.forEach { HTTPCookieStorage.shared.deleteCookie($0) }
-        guard !cookies.isEmpty else { return }
+        KeychainStore.clearAuthCookies()
         DispatchQueue.main.async {
             NotificationCenter.default.post(name: .theOneNativeAuthCookiesDidChange, object: nil)
         }
+    }
+
+    static func persistCurrentAuthenticationCookies() {
+        let cookies = authenticationCookies()
+        guard !cookies.isEmpty else { return }
+        KeychainStore.saveAuthCookies(cookies)
+    }
+
+    static func restorePersistedCookiesIfNeeded() {
+        guard authenticationCookies().isEmpty else { return }
+        let saved = KeychainStore.loadAuthCookies().filter(isAuthenticationCookie)
+        saved.forEach { HTTPCookieStorage.shared.setCookie($0) }
+    }
+
+    static func notifyAuthenticationCookiesUpdated() {
+        persistCurrentAuthenticationCookies()
+        DispatchQueue.main.async {
+            NotificationCenter.default.post(name: .theOneNativeAuthCookiesDidChange, object: nil)
+        }
+    }
+
+    /// 解析 Supabase SSR Cookie 内部真正的 session `expires_at`（Unix 秒）。
+    /// 不依赖 `HTTPCookie.expiresDate`，避免 WebKit 7 天脚本 Cookie 上限造成新旧倒挂。
+    static func sessionExpirationTimestamp(from cookies: [HTTPCookie]) -> TimeInterval {
+        let authCookies = cookies.filter(isAuthenticationCookie)
+        guard !authCookies.isEmpty else { return 0 }
+
+        var grouped: [String: [(Int, String)]] = [:]
+        for cookie in authCookies {
+            if let dotIndex = cookie.name.lastIndex(of: "."),
+               let chunkIndex = Int(cookie.name[cookie.name.index(after: dotIndex)...]) {
+                let base = String(cookie.name[..<dotIndex])
+                grouped[base, default: []].append((chunkIndex, cookie.value))
+            } else {
+                grouped[cookie.name, default: []].append((-1, cookie.value))
+            }
+        }
+
+        var latestExpiry: TimeInterval = 0
+        for (_, parts) in grouped {
+            let combined = parts
+                .sorted { $0.0 < $1.0 }
+                .map(\.1)
+                .joined()
+            if let expiry = decodeSupabaseExpiresAt(from: combined) {
+                latestExpiry = max(latestExpiry, expiry)
+            }
+        }
+        return latestExpiry
+    }
+
+    private static func decodeSupabaseExpiresAt(from rawValue: String) -> TimeInterval? {
+        let jsonString: String
+        if rawValue.hasPrefix("base64-") {
+            var base64 = String(rawValue.dropFirst("base64-".count))
+                .replacingOccurrences(of: "-", with: "+")
+                .replacingOccurrences(of: "_", with: "/")
+            let remainder = base64.count % 4
+            if remainder != 0 {
+                base64 += String(repeating: "=", count: 4 - remainder)
+            }
+            guard let decoded = Data(base64Encoded: base64),
+                  let text = String(data: decoded, encoding: .utf8) else {
+                return nil
+            }
+            jsonString = text
+        } else {
+            jsonString = rawValue
+        }
+
+        guard let data = jsonString.data(using: .utf8),
+              let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            return nil
+        }
+        if let expiresAt = object["expires_at"] as? TimeInterval {
+            return expiresAt
+        }
+        if let expiresAtInt = object["expires_at"] as? Int {
+            return TimeInterval(expiresAtInt)
+        }
+        return nil
     }
 
     private static func authenticationCookieFingerprint() -> [String] {
@@ -268,7 +419,12 @@ final class APIClient: @unchecked Sendable {
     }
 
     private static func publishAuthenticationCookieChange(ifDifferentFrom previous: [String]) {
+        let currentCookies = authenticationCookies()
+        // 被动请求若意外收到空 Cookie（例如竞态中的旧 401），不广播去清空 WebView；
+        // 只有明确登出/吊销时才通过 clearAuthenticationCookies() 广播清空。
+        guard !currentCookies.isEmpty else { return }
         guard authenticationCookieFingerprint() != previous else { return }
+        KeychainStore.saveAuthCookies(currentCookies)
         DispatchQueue.main.async {
             NotificationCenter.default.post(name: .theOneNativeAuthCookiesDidChange, object: nil)
         }

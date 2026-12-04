@@ -12,7 +12,7 @@ import { isLifetimeVip } from '@/utils/vip';
 import { clearRecordsCaches } from '@/utils/cache';
 import { SITE_INFO } from '@/config/siteInfo';
 import { referralLoginPath } from '@/lib/ambassadors/shared';
-import { requestAppLogin } from '@/utils/iosEmbed';
+import { isIOSEmbed, requestAppLogin } from '@/utils/iosEmbed';
 
 export function AuthButton() {
   const router = useRouter();
@@ -28,6 +28,12 @@ export function AuthButton() {
   const previousUserIdRef = useRef<string | null | undefined>(undefined);
 
   useEffect(() => {
+    // iOS 原生壳顶部已自带 AccountMenu 与 AuthStore；不要在隐藏的网页按钮里
+    // 再启动 browser Supabase 客户端，避免与原生壳争抢刷新令牌。
+    if (isIOSEmbed()) {
+      setLoading(false);
+      return;
+    }
     let subscription: { unsubscribe: () => void } | undefined;
     let pendingNullTimer: ReturnType<typeof setTimeout> | null = null;
     try {
@@ -134,6 +140,7 @@ export function AuthButton() {
   }, [user]);
 
   useEffect(() => {
+    if (isIOSEmbed()) return;
     const onRefresh = () => {
       fetch('/api/user/profile', { credentials: 'include' })
         .then((r) => (r.ok ? r.json() : null))
@@ -171,7 +178,7 @@ export function AuthButton() {
     }
     try {
       const supabase = createClient();
-      await supabase.auth.signOut();
+      await supabase.auth.signOut({ scope: 'local' });
     } finally {
       router.refresh();
     }

@@ -1,0 +1,68 @@
+{
+  "startDate": "2026-12-10",
+  "stories": [
+    {
+      "title": "一兔废耕",
+      "origin": "china",
+      "sourceLabel": "《韩非子·五蠹》",
+      "originalLanguage": "文言",
+      "originalText": "宋人有耕田者，田中有株，兔走，觸株折頸而死，因釋其耒而守株，冀復得兔，兔不可復得，而身為宋國笑。",
+      "body": "《韩非子》写，宋国有一个正在耕田的人。宋是周代的一个诸侯国。他的田当中有一截树桩。树桩，是树砍过以后留在地里的。一只兔子跑过来，一头撞上树桩，脖子折断，死在那里。\n\n耕田的人因此放下耒，守着这截树桩，希望还能再得到一只兔子。耒是耕田用的农具。农具放下以后，他就守在桩边，不再去耕那块田。\n\n他守在树桩边上，兔子还是不能再得到了。他这个人，倒被宋国的人拿来笑话。",
+      "sources": "《韩非子·五蠹》。原文据中国哲学书电子化计划所收正文，自「宋人有耕田者」至「而为宋国笑」，不录其后「今欲以先王之政，治当世之民，皆守株之类也」：https://ctext.org/hanfeizi/wu-du 。底本用繁体页同句。教材节本或作「宋人有耕者」，无「田」字。株是树桩。耒是耕田的农具。"
+    },
+    {
+      "title": "梨不为食",
+      "origin": "world",
+      "sourceLabel": "奥古斯丁《忏悔录》",
+      "originalLanguage": "拉丁语",
+      "originalText": "Et ego furtum facere volui et feci nulla compulsus egestate nisi penuria et fastidio iustitiae et sagina iniquitatis. Nam id furatus sum, quod mihi abundabat et multo melius, nec ea re volebam frui, quam furto appetebam, sed ipso furto et peccato. Arbor erat pirus in vicinia nostrae vineae pomis onusta nec forma nec sapore illecebrosis. Ad hanc excutiendam atque asportandam nequissimi adulescentuli perreximus nocte intempesta, quousque ludum de pestilentiae more in areis produxeramus, et abstulimus inde onera ingentia non ad nostras epulas, sed vel proicienda porcis, etiamsi aliquid inde comedimus, dum tamen fieret a nobis quod eo liberet, quo non liceret.",
+      "body": "奥古斯丁在《忏悔录》里写自己做的一回偷窃。没有穷困逼他动手。他偷的东西，自己本来就很多，而且好得多。他也不想享用偷来的那件东西。他要的是偷窃这一回。\n\n葡萄园附近有一棵梨树，结满了梨，样子不好看，味道也不诱人。几个极不像样的少年在深夜走到树下，把梨摇下来，搬走很大一堆。他们照自己的老习惯，在空场上把玩闹拖到这个时候。\n\n梨不拿来做自己的饭食，扔给猪吃。即便有几口吃进嘴里，也是要做成那件叫人高兴、却不许做的事。",
+      "sources": "奥古斯丁《忏悔录》（Confessiones）第2卷第4章第9节，自 Et ego furtum facere volui 至 quo non liceret。不录节首 Furtum certe punit lex tua 关于法与心中律法的三句，也不录其后 Ecce cor meum 起的自责；第8章第16节另写他独自不会去偷、图的是同伴，本稿不录。拉丁文据 augustinus.it 所刊文本，不改字母与标点：http://www.augustinus.it/latino/confessioni/conf_02_libro.htm 。此页作 illecebrosis、multo melius、compulsus，feci 与 nulla 之间无逗号。"
+    },
+    {
+      "title": "闻庆知患",
+      "origin": "china",
+      "sourceLabel": "《世说新语·自新》",
+      "originalLanguage": "文言",
+      "originalText": "周處年少時，兇彊俠氣，為鄉里所患。又義興水中有蛟，山中有邅跡虎，並皆暴犯百姓。義興人謂為「三橫」，而處尤劇。或說處殺虎斬蛟，實冀「三橫」唯餘其一。處即刺殺虎，又入水擊蛟，蛟或浮或沒，行數十里，處與之俱。經三日三夜，鄉里皆謂已死，更相慶。竟殺蛟而出。聞里人相慶，始知為人情所患，有自改意。",
+      "body": "《世说新语》写，周处年轻时凶强好斗，乡里把他看作祸患。义兴水里有蛟，山里有邅迹虎，都侵害百姓。义兴人把这三样并称为三横，其中周处最厉害。蛟是水中的猛兽。三横，是三桩横暴的祸害。\n\n有人劝他去杀虎斩蛟，其实指望三横只剩下一横。周处刺死了虎，又下水击蛟。蛟或浮或沉，游了几十里，他一直跟在一起。过了三天三夜，乡里人都以为他死了，彼此庆贺。\n\n他杀死蛟，从水里出来，听见乡里人正在庆贺，这才知道自己是人心里的祸患，有了改过的意思。",
+      "sources": "南朝宋刘义庆《世说新语·自新》第1则。原文据维基文库繁体页，去掉刘孝标注《处别传》《晋阳秋》《孔氏志怪》。「山中有邅跡虎」下的「一作白額」是校语，不入正文。注插在句中处，本稿把分号收成句号：https://zh.wikisource.org/zh-hant/%E4%B8%96%E8%AA%AA%E6%96%B0%E8%AA%9E/%E8%87%AA%E6%96%B0 。节至「有自改意」，不录其后入吴寻陆机、陆云。唐修《晋书·周处传》作父老先说出「南山白额猛兽，长桥下蛟，并子为三矣」，周处这才入山，与《世说》先打后知的次序不同。本稿从较早的《世说》。"
+    },
+    {
+      "title": "以为巨人",
+      "origin": "world",
+      "sourceLabel": "塞万提斯《堂吉诃德》",
+      "originalLanguage": "西班牙语",
+      "originalText": "—Mire vuestra merced —respondió Sancho— que aquellos que allí se parecen no son gigantes, sino molinos de viento, y lo que en ellos parecen brazos son las aspas, que, volteadas del viento, hacen andar la piedra del molino.\n\n—Bien parece —respondió don Quijote— que no estás cursado en esto de las aventuras: ellos son gigantes; y si tienes miedo quítate de ahí, y ponte en oración en el espacio que yo voy a entrar con ellos en fiera y desigual batalla.\n\nY, diciendo esto, dio de espuelas a su caballo Rocinante, sin atender a las voces que su escudero Sancho le daba, advirtiéndole que sin duda alguna eran molinos de viento, y no gigantes, aquellos que iba a acometer. Pero él iba tan puesto en que eran gigantes, que ni oía las voces de su escudero Sancho, ni echaba de ver, aunque estaba ya bien cerca, lo que eran, antes iba diciendo en voces altas:\n\n—Non fuyades, cobardes y viles criaturas, que un solo caballero es el que os acomete.\n\nLevantóse en esto un poco de viento, y las grandes aspas comenzaron a moverse, lo cual visto por don Quijote, dijo:\n\n—Pues aunque mováis más brazos que los del gigante Briareo, me lo habéis de pagar.\n\nY en diciendo esto, y encomendándose de todo corazón a su señora Dulcinea, pidiéndole que en tal trance le socorriese, bien cubierto de su rodela, con la lanza en el ristre, arremetió a todo el galope de Rocinante y embistió con el primero molino que estaba delante; y dándole una lanzada en el aspa, la volvió el viento con tanta furia, que hizo la lanza pedazos, llevándose tras sí al caballo y al caballero, que fue rodando muy maltrecho por el campo.",
+      "body": "塞万提斯写，桑丘对堂吉诃德说，眼前是风车。看着像长胳膊的，是翼板，被风一带，就推动磨石。堂吉诃德说，桑丘没经过这种冒险。那些就是巨人。他要是害怕，就让开，自己去打这一场。\n\n堂吉诃德用马刺催动马，不听桑丘的喊。桑丘喊的是，那一定是风车。他认定那是巨人，走到近处也没有看清，只高声喊着冲上去。起了一阵风，大翼板转了起来。\n\n他向杜尔西内娅求助，挺着长矛，向最前面的一架风车刺去。风把翼板猛地转回来，长矛断了，马和人被甩出去，在田里滚了一阵。",
+      "sources": "米格尔·德·塞万提斯《堂吉诃德》第一部第8章，西班牙文学研究所版，弗朗西斯科·里科主持。原文自桑丘的答语 Mire vuestra merced 起，至 que fue rodando muy maltrecho por el campo 止。不录此前堂吉诃德把风车称作三十来个巨人、要靠战利品致富的话，也不录坠马之后桑丘的责备，以及堂吉诃德说术士 Frestón 把巨人变成风车的话。校注编号与异文标记已去掉，不改字：https://cvc.cervantes.es/literatura/Clasicos/quijote/edicion/parte1/cap08/default.htm 。Rocinante 是他的马。Dulcinea 是他心里求助的那位女士。rodela 是圆盾，lanza en el ristre 是把长矛架在托上。"
+    },
+    {
+      "title": "父不使学",
+      "origin": "china",
+      "sourceLabel": "王安石《伤仲永》",
+      "originalLanguage": "文言",
+      "originalText": "金谿民方仲永，世隸耕。仲永生五年，未嘗識書具，忽啼求之。父異焉，借旁近與之，即書詩四句，并自爲其名。其詩以養父母、收族爲意，傳一鄉秀才觀之。自是指物作詩立就，其文理皆有可觀者。邑人奇之，稍稍賓客其父，或以錢幣乞之。父利其然也，日扳仲永環匄於邑人，不使學。\n\n予聞之也久。明道中，從先人還家，於舅家見之，十二三矣。令作詩，不能稱前時之聞。又七年，還自揚州，復到舅家，問焉，曰：「泯然衆人矣。」",
+      "body": "王安石写，金溪百姓方仲永世代耕田。他五岁，还不认得笔墨，忽然哭着要。父亲向邻近人家借了笔墨来。他立刻写了四句诗，自己题上名字。诗说的是奉养父母、收拢同族。一乡秀才传看。此后指着东西让他作诗，他立刻写成，文理都还可看。\n\n县里人觉得稀奇，渐渐把父亲当客人，又有人拿钱求诗。父亲看这情形有利，天天拉着仲永，四处向县里人求讨，不让他学习。\n\n这件事王安石听说很久。明道年间，他随父亲回家，在舅舅家见到仲永，已经十二三岁。明道是宋仁宗年号。叫他作诗，已经对不上早先的传闻。又过七年，从扬州回来再问，回答说已经和普通人没有分别。",
+      "sources": "北宋王安石《伤仲永》，维基文库《王临川集》卷七十一。叙事节至「泯然众人矣」，不录其后「王子曰」一段议论。原文「为」作「爲」，「环丐」作「環匄」：https://zh.wikisource.org/wiki/%E7%8E%8B%E4%B8%B4%E5%B7%9D%E9%9B%86/%E5%8D%B7071 。通行选本或作「金溪」「环谒」。扳，牵着走。匄，求讨。明道是宋仁宗年号。"
+    },
+    {
+      "title": "瓶颈白舔",
+      "origin": "world",
+      "sourceLabel": "费德鲁斯《寓言集》",
+      "originalLanguage": "拉丁语",
+      "originalText": "Vulpes ad cenam dicitur ciconiam\nPrior invitasse et illi in patina liquidam\nPosuisse sorbitionem, quam nullo modo\nGustare esuriens potuerit ciconia.\nQuae vulpem cum revocasset, intrito cibo\nPlenam lagonam posuit: huic rostrum inserens\nSatiatur ipsa et torquet convivam fame.\nQuae cum lagonae collum frustra lamberet,\nPeregrinam sic locutam volucrem accepimus:\nSua quisque exempla debet aequo animo pati.",
+      "body": "费德鲁斯的寓言里说，狐狸先把鹳请来吃饭，把稀汤倒在一只浅盘里。汤很稀，要凑近盘面去吸。鹳肚子饿着，长嘴却够不着盘里的汤，一点也尝不到。\n\n鹳后来回请狐狸。她把泡碎的食物装进一只瓶，自己把长嘴伸进去，吃得饱了，一旁的狐狸却饿着。狐狸围着瓶颈一遍遍地舔，舔了到底也是空的，什么也没吃到。\n\n据说，这只远来的鸟当时是这样说的：谁都应当心平气和，忍受自己先立下的榜样。",
+      "sources": "费德鲁斯《寓言集》（Fabulae Aesopiae）第1卷第26首《狐狸与鹳》。拉丁文据 Perseus 所收 L. Mueller 校 Teubner 1876 本，自 Vulpes ad cenam 至 aequo animo pati。诗行号已去掉，分行按该本诗行。不录篇首两句 Nulli nocendum 的预示教训：https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.02.0118%3Abook%3D1%3Apoem%3D26 。patina 是浅盘，lagona 是细颈瓶，sorbitio 是供吸食的稀汤。末句是鹳所说。"
+    },
+    {
+      "title": "不肯折腰",
+      "origin": "china",
+      "sourceLabel": "《宋书·陶潜传》",
+      "originalLanguage": "文言",
+      "originalText": "復為鎭軍、建威參軍，謂親朋曰：「聊欲絃歌，以為三逕之資，可乎？」執事者聞之，以為彭澤令。公田悉令吏種秫稻，妻子固請種秔，乃使二頃五十畝種秫，五十畝種秔。郡遣督郵至，縣吏白應束帶見之，潛嘆曰：「我不能為五斗米折腰向鄕里小人。」即日解印綬去職。",
+      "body": "《宋书》写，陶潜对亲友说，想出来做个小官，给自己留一点回家过日子的用度。管事的人听说，派他做彭泽令。彭泽是当时的一个县。他说的弦歌，就是去做这个小官。三径的用度，是回家过活的花费。\n\n公田全都交给吏员种黏稻。妻子坚持要种不黏的稻，他便分出二顷五十亩种黏稻，五十亩种不黏的稻。\n\n郡里的督邮到了县里。县吏说，应当束带去见。督邮是郡里派来的官吏。束带，是系好衣带，按礼节见人。陶潜叹道：「我不能为五斗米折腰向乡里小人。」当天就解下印绶，离开职位。印绶是官印和系印的丝带。",
+      "sources": "南朝梁沈约《宋书》卷九十三《隐逸·陶潜》。原文据维基文库繁体页，自「复为镇军、建威参军」至「即日解印绶去职」，不录其后《归去来》全文。底本「镇」作「鎭」，「乡」作「鄕」：https://zh.wikisource.org/zh-hant/%E5%AE%8B%E6%9B%B8/%E5%8D%B793 。弦歌，指出任小官。三径之资，是归隐后的用度。秫是黏稻，秔是不黏的稻。督邮是郡里派出的官吏。"
+    }
+  ]
+}

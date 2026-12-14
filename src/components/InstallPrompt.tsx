@@ -1,27 +1,33 @@
 "use client";
 import { useState, useEffect } from "react";
+import { usePathname } from 'next/navigation';
+import Image from "next/image";
+import { ArrowUpRight, X } from "lucide-react";
+import styles from "./InstallPrompt.module.css";
+import { APP_STORE_URL } from "@/lib/appDownload";
 import { isIOSEmbed } from "@/utils/iosEmbed";
 
-function isMobileSafariBrowser() {
+function isIPhoneSafari() {
   const ua = navigator.userAgent;
-  // iPadOS 13+ 默认使用桌面版 Safari UA，需靠触控点数识别
-  const isIOSDevice = /iPhone|iPod|iPad/i.test(ua)
-    || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  if (!/iPhone/i.test(ua)) return false;
   // 其它 iOS 浏览器也可能包含 Safari，必须同时匹配 Safari 的版本和结尾格式。
   const isSafari = /Version\/[\d.]+(?: Mobile\/\S+)? Safari\/[\d.]+$/i.test(ua)
     && !/CriOS|FxiOS|EdgiOS|OPiOS|Chrome|Chromium|DuckDuckGo|GSA\/|YaBrowser|UCBrowser|Quark|MQQBrowser|MicroMessenger|QQ\/|Weibo|AlipayClient|DingTalk|baiduboxapp/i.test(ua);
-  return isIOSDevice && isSafari;
+  return isSafari;
 }
 
 export default function InstallPrompt() {
   const [isVisible, setIsVisible] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
-    // 已经运行在 SwiftUI App 内，不再展示浏览器的 PWA 安装引导。
+    // 下载页已提供 App Store 和网页版说明，不再叠加安装教程。
+    if (pathname === '/download') return;
+    // 已经运行在 SwiftUI App 内，不再展示浏览器的下载提醒。
     if (isIOSEmbed()) return;
 
-    // 只在移动端 Safari 展示，其它浏览器和电脑网页端不弹安装提醒。
-    if (!isMobileSafariBrowser()) return;
+    // 只在 iPhone Safari 展示，其它浏览器和电脑网页端不弹安装提醒。
+    if (!isIPhoneSafari()) return;
 
     // 1. 检查是否已经是 APP 模式 (Standalone)
     const standalone = window.matchMedia("(display-mode: standalone)").matches
@@ -29,53 +35,63 @@ export default function InstallPrompt() {
     if (standalone) return;
 
     // 2. 检查用户以前是否关闭过 (避免每次都弹，烦人)
-    const lastDismissed = localStorage.getItem("installPromptDismissed");
+    const lastDismissed = localStorage.getItem("appStorePromptDismissed");
     if (lastDismissed && Date.now() - parseInt(lastDismissed) < 7 * 24 * 60 * 60 * 1000) {
       return;
     }
 
-    // 3. Safari 中延迟显示教程
+    // 3. Safari 中延迟显示下载提醒
     const timeout = window.setTimeout(() => setIsVisible(true), 3000);
     return () => window.clearTimeout(timeout);
-  }, []);
+  }, [pathname]);
 
-  // 点击关闭
-  const handleDismiss = () => {
-    setIsVisible(false);
-    localStorage.setItem("installPromptDismissed", Date.now().toString());
+  // 前往商店或关闭提醒后，七天内不再显示。
+  const rememberDismissal = () => {
+    localStorage.setItem("appStorePromptDismissed", Date.now().toString());
   };
 
-  if (!isVisible) return null;
+  if (!isVisible || pathname === '/download') return null;
 
   return (
-    <div className="theone-install-prompt fixed bottom-4 left-4 right-4 z-50 rounded-xl bg-white p-4 shadow-2xl ring-1 ring-black/5 animate-in slide-in-from-bottom-10 fade-in duration-500">
-      <div className="flex items-start justify-between">
-        <div className="flex gap-4">
-          <div className="h-12 w-12 flex-shrink-0 overflow-hidden rounded-xl border border-gray-100 bg-gray-50">
-             <img src="/icon-192.png" alt="App Icon" className="h-full w-full object-cover" />
-          </div>
-          <div>
-            <h3 className="font-semibold text-gray-900">安装"二"</h3>
-            <p className="mt-1 text-sm text-gray-500">
-              添加到主屏幕，获得更流畅的体验。
-            </p>
-          </div>
-        </div>
-        <button onClick={handleDismiss} className="text-gray-400 hover:text-gray-500">
-          ✕
-        </button>
-      </div>
-
-      <div className="mt-4">
-        <div className="rounded-lg bg-gray-50 p-3 text-sm text-gray-600">
-          <p className="flex items-center gap-2">
-            1. 点击浏览器底部的 <span className="text-xl">Share</span> 分享按钮
-          </p>
-          <p className="mt-2 flex items-center gap-2">
-            2. 往下滑，选择 <span className="font-semibold text-black">添加到主屏幕</span>
-          </p>
+    <aside
+      aria-label="下载「二」"
+      style={{ bottom: "calc(104px + env(safe-area-inset-bottom, 0px))" }}
+      className="theone-install-prompt fixed left-4 right-4 z-50 mx-auto flex max-w-md items-center rounded-2xl border border-black/[0.07] bg-[#FBF9F4] py-3 pl-3 pr-1 font-normal shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
+    >
+      <div className="flex min-w-0 flex-1 items-center gap-2 pr-2">
+        <Image
+          src="/icon-192.png"
+          alt=""
+          width={44}
+          height={44}
+          unoptimized
+          className={`${styles.icon} shrink-0 rounded-xl ring-1 ring-black/[0.07]`}
+        />
+        <div>
+          <p className="text-base leading-6 text-stone-900">二 · iPhone 版</p>
+          <p className="text-xs leading-5 text-stone-500">App Store</p>
         </div>
       </div>
-    </div>
+      <a
+        aria-label="立即下载，前往 App Store"
+        href={APP_STORE_URL}
+        onClick={rememberDismissal}
+        className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1 rounded-full bg-stone-800 px-3 text-sm text-[#FBF9F4] transition-colors active:bg-stone-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-700"
+      >
+        立即下载
+        <ArrowUpRight size={16} strokeWidth={1.6} aria-hidden="true" />
+      </a>
+      <button
+        type="button"
+        aria-label="关闭下载提醒"
+        onClick={() => {
+          setIsVisible(false);
+          rememberDismissal();
+        }}
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-stone-500 hover:text-stone-800"
+      >
+        <X size={18} strokeWidth={1.5} aria-hidden="true" />
+      </button>
+    </aside>
   );
 }

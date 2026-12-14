@@ -1,0 +1,5 @@
+@media (max-width: 359px) {
+  .icon {
+    display: none;
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "startDate": "2026-12-24",
+  "stories": [
+    {
+      "title": "立到雪深",
+      "origin": "china",
+      "sourceLabel": "《宋史·杨时传》",
+      "originalLanguage": "文言",
+      "originalText": "時調官不赴，以師禮見顥於潁昌，相得甚歡。其歸也，顥目送之曰：「吾道南矣。」四年而顥死，時聞之，設位哭寢門，而以書赴告同學者。至是，又見程頤於洛，時蓋年四十矣。一日見頤，頤偶瞑坐，時與游酢侍立不去，頤既覺，則門外雪深一尺矣。",
+      "body": "《宋史》写，杨时被派去任职，他没有去。他按见老师的礼节，到颍昌见程颢，两人相处得很高兴。离开的时候，程颢目送他，说：「我的道往南边去了。」\n\n四年后程颢死了。杨时设了牌位，在寝门哭他，又写信告诉同门。寝门是内室的门。\n\n此后他到洛阳见程颢的弟弟程颐，这时杨时四十岁。有一天，程颐闭着眼坐着。杨时和游酢在旁边站着，不离开。游酢是同来的人。\n\n程颐醒过来。门外的雪，已经一尺深。",
+      "sources": "《宋史》卷四百二十八《杨时传》，自「时调官不赴」至「门外雪深一尺矣」。维基文库：https://zh.wikisource.org/zh-hans/宋史/卷428 。不录幼年举进士，也不录其后辩论《西铭》。文渊阁本「颐既觉」作「颐旣觉」，雪深句或无逗。颍昌，城名。师礼，见老师的礼节。目送，看着他离开。寝门，内室的门。瞑坐，闭眼坐着。侍立，在旁边站着。游酢，同来的人。"
+    },
+    {
+      "title": "先问安否",
+      "origin": "world",
+      "sourceLabel": "李维《建城以来史》",
+      "originalLanguage": "拉丁语",
+      "originalText": "spes unica imperii populi Romani L. Quinctius trans Tiberim, contra eum ipsum locum ubi nunc navalia sunt, quattuor iugerum colebat agrum, quae prata Quinctia vocantur. ibi ab legatis— seu fossam fodiens palae innixus seu cum araret, operi certe, id quod constat, agresti intentus— salute data in vicem redditaque rogatus ut, quod bene verteret ipsi reique publicae, togatus mandata senatus audiret, admiratus rogitansque “satin salve?” togam propere e tugurio proferre uxorem Raciliam iubet. qua simul absterso pulvere ac sudore velatus processit, dictatorem eum legati gratulantes consalutant, in urbem vocant, qui terror sit in exercitu exponunt.",
+      "body": "李维写，路奇乌斯·昆克提乌斯是罗马人当时唯一的指望。他在台伯河对岸种着四尤格的地，正对着后来船坞所在的地方。这块地叫昆克提亚草地。尤格是罗马计算田亩的单位。台伯河是罗马城边的河。\n\n使者到田里见他。他正在做农活。李维写，也许拄着锹挖沟，也许正在耕地，这一点不能确定。彼此问过好，使者请他穿上托加，听元老院的吩咐，并说但愿此事于他本人、于国家都好。托加是正式场合穿的袍子。元老院是罗马议事的机构。\n\n他吃了一惊，连声问：「都还好吗？」叫妻子拉齐利娅赶快从小屋里把托加拿出来。\n\n他擦去尘土和汗，披上托加走出来。使者向他道贺，称他为独裁官，召他进城，并把军中的恐慌告诉他。独裁官是危急时临时执掌最高权力的人。",
+      "sources": "李维《自建城以来》第3卷第26章第8至10节，自 spes unica 至 in exercitu exponunt。拉丁文据 Perseus 所收 Foster 本（Harvard University Press, 1922）正文，节号与页码不录：https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.02.0201%3Abook%3D3%3Achapter%3D26 。不录同章战事、第7节针对富贵的议论，以及第11节以后入城；他后来卸任，见第29章，此处不录。同章第6节已称他为 L. Quinctius Cincinnatus，即习称的辛辛纳图斯。palae，一说作 palo，锹。satin salve，别本或作 satisne salva essent omnia。托加，正式袍子。尤格，iugerum，罗马田亩单位。独裁官，dictator。"
+    },
+    {
+      "title": "蛇固无足",
+      "origin": "china",
+      "sourceLabel": "《战国策·齐策二》",
+      "originalLanguage": "文言",
+      "originalText": "楚有祠者，賜其舍人巵酒。舍人相謂曰：『數人飲之不足，一人飲之有餘。請畫地為蛇，先成者飲酒。』一人蛇先成，引酒且飲之，乃左手持巵，右手畫蛇，曰：『吾能為之足。』未成，一人之蛇成，奪其巵曰：『蛇固無足，子安能為之足。』遂飲其酒。為蛇足者，終亡其酒。",
+      "body": "《战国策》写，楚国有人祭祀，赐给舍人一卮酒。舍人是身边办事的人。卮是酒器。大家说，几个人喝不够，一个人喝还有余，就在地上画蛇，先画成的喝酒。\n\n一个人先画成了。他拿起酒，正要喝，左手持着卮，右手还在画，说：「我能给它添上脚。」脚没有画完，另一个人的蛇画成了，夺过卮，说：「蛇本来没有脚，你怎么能给它添脚？」那人把酒喝了。\n\n给蛇添脚的人，到底失掉了这酒。",
+      "sources": "《战国策·齐策二·昭阳为楚伐魏》，士礼居丛书本，陈轸设喻中的画蛇一段，自「楚有祠者」至「终亡其酒」。不录此前昭阳攻魏、攻齐，也不录其后「今君相楚而攻魏」至「解军而去」：https://zh.wikisource.org/wiki/戰國策_(士禮居叢書本)/齊/二 。鲍本「引酒且饮之」无「之」字。底本酒器作「巵」。祠，祭祀。舍人，身边的属员。卮，酒器。"
+    },
+    {
+      "title": "胶解而坠",
+      "origin": "world",
+      "sourceLabel": "阿波罗多洛斯《书库节本》",
+      "originalLanguage": "古希腊语",
+      "originalText": "ὅτι Μίνως, αἰσθόμενος τοῦ φεύγειν τοὺς μετὰ Θησέως, Δαίδαλον αἴτιον ἐν τῷ λαβυρίνθῳ μετὰ τοῦ παιδὸς Ἰκάρου καθεῖρξεν, ὃς ἐγεγέννητο αὐτῷ ἐκ δούλης Μίνωος Ναυκράτης. ὁ δὲ πτερὰ κατασκευάσας ἑαυτῷ καὶ τῷ παιδὶ ἀναπτάντι ἐνετείλατο μήτε εἰς ὕψος πέτεσθαι, μὴ τακείσης τῆς κόλλης ὑπὸ τοῦ ἡλίου αἱ πτέρυγες λυθῶσι, μήτε ἐγγὺς θαλάσσης, ἵνα μὴ τὰ πτερὰ ὑπὸ τῆς νοτίδος λυθῇ. Ἴκαρος δὲ ἀμελήσας τῶν τοῦ πατρὸς ἐντολῶν ψυχαγωγούμενος ἀεὶ μετέωρος ἐφέρετο: τακείσης δὲ τῆς κόλλης πεσὼν εἰς τὴν ἀπ᾽ ἐκείνου κληθεῖσαν Ἰκαρίαν θάλασσαν ἀπέθανε.",
+      "body": "阿波罗多洛斯写，米诺斯知道忒修斯一行逃走了，起因在代达洛斯，就把代达洛斯和他的儿子伊卡洛斯关进迷宫。伊卡洛斯是代达洛斯和女奴瑙克拉忒生的。迷宫是路很绕、不容易走出去的地方。\n\n代达洛斯给自己和儿子做了翅膀。儿子要飞的时候，他吩咐：不要飞得太高，免得胶被太阳晒化，翅膀散开；也不要贴近海，免得湿气把羽毛弄脱。\n\n伊卡洛斯不听这些吩咐。他飞得高兴，一直往高处去。胶化开了，他掉进后来以他命名的伊卡里亚海，死了。",
+      "sources": "阿波罗多洛斯《书库》节本 E.1.12–13。希腊文据 Perseus 所收 Frazer 本（Harvard University Press, 1921），自 ὅτι Μίνως 至 θάλασσαν ἀπέθανε：https://www.perseus.tufts.edu/hopper/text?doc=urn:cts:greekLit:tlg0548.tlg002.perseus-grc1:e.1.12 及 https://www.perseus.tufts.edu/hopper/text?doc=urn:cts:greekLit:tlg0548.tlg002.perseus-grc1:e.1.13 。不录第13节末句 Δαίδαλος δὲ διασώζεται εἰς Κάμικον τῆς Σικελίας，代达洛斯落到西西里的卡米库斯。原文以 ὅτι 起，是节本的残句起法。κόλλα 是胶，不是蜡。ψυχαγωγούμενος，被飞行引得高兴。伊卡里亚海，因他而得名的海。"
+    },
+    {
+      "title": "杯中弩影",
+      "origin": "china",
+      "sourceLabel": "《风俗通义·怪神》",
+      "originalLanguage": "文言",
+      "originalText": "予之祖父郴為汲令，以夏至日詣見主簿杜宣，賜酒。時北壁上有懸赤弩，照於柸，形如虵。宣畏惡之，然不敢不飲，其日，便得胸腹痛切，妨損飲食，大用羸露，攻治萬端，不為愈。後郴因事過至宣家，闚視，問其變故，云：「畏此蛇，虵入腹中。」郴還聽事，思惟良久，顧見懸弩，必是也。則使門下史將鈴下侍徐扶輦載宣，於故處設酒，盃中故復有虵，因謂宣：「此壁上弩影耳，非有他怪。」宣遂解，甚夷懌，由是瘳平。",
+      "body": "《风俗通义》写，作者的祖父郴在汲县做县令。夏至那天，他去见主簿杜宣，赐酒给杜宣。主簿是县里的属官。北墙上挂着一张红色的弩，映在杯子里，形状像一条蛇。杜宣害怕，又觉得厌恶，可是不敢不喝。当天胸口和腹部就痛得厉害，吃不下东西，人瘦弱下来。多方医治，没有好。\n\n后来郴有事到杜宣家，看了看他，问他怎么变成这样。杜宣说，怕的就是这条蛇，蛇进了肚子。郴回到听事，想了很久，回头看见挂着的弩，认定就是它。听事是他办事的屋子。\n\n他让门下史带上侍从徐扶，用车把杜宣载到原先的地方，摆上酒。杯子里又有蛇。郴说：「这是墙上那张弩的影子，没有别的怪。」杜宣放下了，很安然，病就此好了。",
+      "sources": "应劭《风俗通义》卷九《怪神》「世间多有见怪惊怖以自伤者」，自「予之祖父郴为汲令」至「由是瘳平」。不录其前桓公见泽神一则，也不录杜宣后来官至尚书、历四郡。文字据中国哲学书电子化计划，与四部丛刊景元本相合（四部丛刊「非有他怪」作「非有他恠」）：https://ctext.org/fengsutongyi/guai-shen/zh ；四部丛刊本：https://zh.wikisource.org/wiki/風俗通義_(四部叢刊本)/卷第九 。维基文库另本或作「请见」「照于杯中，其形如蛇」「将门下史」「厅事」「宣意遂解」。诣见，前去见。柸、盃，杯。虵，蛇。听事，办事的厅堂。铃下，侍从。夷怿，安然。瘳，病好。此则早于《晋书·乐广传》把弓弩换成漆画作蛇的角、把人换成乐广的那一版，正文用这一版。"
+    },
+    {
+      "title": "失石乃谢",
+      "origin": "world",
+      "sourceLabel": "格林《幸运的汉斯》",
+      "originalLanguage": "德语",
+      "originalText": "Indessen, weil er seit Tagesanbruch auf den Beinen gewesen war, begann er müde zu werden; auch plagte ihn der Hunger, da er allen Vorrath auf einmal in der Freude über die erhandelte Kuh aufgezehrt hatte. Er konnte endlich nur mit Mühe weiter gehen und mußte jeden Augenblick Halt machen; dabei drückten ihn die Steine ganz erbärmlich. Da konnte er sich des Gedankens nicht erwehren, wie gut es wäre, wenn er sie gerade jetzt nicht zu tragen brauchte. Wie eine Schnecke kam er zu einem Feldbrunnen geschlichen, wollte da ruhen und sich mit einem frischen Trunk laben: damit er aber die Steine im Niedersitzen nicht beschädigte, legte er sie bedächtig neben sich auf den Rand des Brunnens. Darauf setzte er sich nieder und wollte sich zum Trinken bücken, da versah ers, stieß ein klein wenig an, und beide Steine plumpten hinab. Hans, als er sie mit seinen Augen in die Tiefe hatte versinken sehen, sprang vor Freuden auf, kniete dann nieder und dankte Gott mit Thränen in den Augen daß er ihm auch diese Gnade noch erwiesen und ihn auf eine so gute Art und ohne daß er sich einen Vorwurf zu machen brauchte, von den schweren Steinen befreit hätte, die ihm allein noch hinderlich gewesen wären. „So glücklich wie ich,“ rief er aus, „gibt es keinen Menschen unter der Sonne.“ Mit leichtem Herzen und frei von aller Last sprang er nun fort, bis er daheim bei seiner Mutter war.",
+      "body": "格林兄弟写，汉斯从天亮起就在路上，这时又累又饿。他饿，是因为换到那头牛的时候太高兴，把随身的食物一次吃光了。两块石头压得很重，他走不了多远就要停一停。他忍不住想，要是这会儿不用扛着就好了。\n\n他像蜗牛一样挪到田野里的一口井边，想歇一歇，喝口新鲜的水。怕坐下时碰坏石头，就把两块石头小心地放在井沿上。他坐下，弯腰要喝，身子稍稍一碰，两块石头都掉进井里。\n\n他看见石头沉下去，高兴得跳起来，又跪下，流着眼泪感谢。他说，石头这样去掉，自己还用不着自责。他喊道：「太阳底下，没有人像我这样有福。」身上没有了重东西，他轻松地跑回母亲家。",
+      "sources": "格林兄弟《儿童与家庭童话集》1857年第7版第1卷第83篇《Hans im Glück》，篇名通译《幸运的汉斯》。原文自 Indessen, weil er seit Tagesanbruch 至 bei seiner Mutter war，是扛着石头上路之后、到井边为止的一截。不录此前以七年工钱的金子换马、换牛、换猪、换鹅、再换磨刀石。文中「换得的牛」一语仍在节选里。德文据维基文库两次校对的1857年文本，去掉扫描页码：https://de.wikisource.org/wiki/Hans_im_Glück_(1857) 。书中作 gieng、Vorrath、Thränen、Scheere，此节未用到前几处异写。Feldbrunnen，田边的井。versah ers，没留神，碰了一下。"
+    },
+    {
+      "title": "得其所哉",
+      "origin": "china",
+      "sourceLabel": "《孟子·万章上》",
+      "originalLanguage": "文言",
+      "originalText": "昔者有饋生魚於鄭子產，子產使校人畜之池。校人烹之，反命曰：『始舍之圉圉焉，少則洋洋焉，攸然而逝。』子產曰：『得其所哉！得其所哉！』校人出，曰：『孰謂子產智？予既烹而食之，曰：「得其所哉！得其所哉！」』",
+      "body": "《孟子》写，从前有人送了一条活鱼给郑国的子产。郑是当时的一个国。子产让校人放进池里养着。校人是管池沼的小吏。\n\n校人把鱼煮了，回来报告：「刚放下去，它还蜷着，不自在；过了一会儿，摇着尾巴；然后悠然游远了。」子产说：「到了它该去的地方了！到了它该去的地方了！」\n\n校人出来，说：「谁说子产聪明？我已经把鱼煮了吃掉。」他又学说子产的话：「到了它该去的地方了！到了它该去的地方了！」",
+      "sources": "《孟子·万章上》，孟子答万章「然则舜伪喜者与」时举的校人烹鱼，自「昔者有馈生鱼于郑子产」至校人复述「得其所哉」。不录前后论舜与象，也不录「故君子可欺以其方，难罔以非其道」。维基文库：https://zh.wikisource.org/wiki/孟子/萬章上 。通行句读或于「始舍之」下逗，作「始舍之，圉圉焉；少则洋洋焉；攸然而逝」。圉圉，不舒展。洋洋，摇摆。攸然，自在地远去。校人，管池沼的小吏。畜，养。反命，回来报告。"
+    }
+  ]
+}
